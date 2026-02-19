@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Academy: Overview of Infertility</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CORE RESET & THEME */
+        :root {
+            --bg-dark: #121212;
+            --bg-gradient-start: #1a1a1a;
+            --bg-gradient-end: #0d0d0d;
+            --text-primary: #e0e0e0;
+            --text-highlight: #ffcc00; /* Gentle yellow for emphasis */
+            --text-accent: #64b5f6; /* Soft blue for headers */
+            --button-color: #00e676; /* WhatsApp-ish Green for CTA */
+            --font-main: 'Merriweather', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* SCROLL PROGRESS BAR */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff8c00, #ff0080);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            max-width: 800px; /* Optimal reading width */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+        }
+
+        /* LOGO STYLING */
+        .header-logo {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 20px;
+        }
+
+        .header-logo img {
+            width: 100%;
+            max-width: 400px; /* Constrained for layout safety, but high res */
+            height: auto;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+        }
+
+        /* TEXT STYLING */
+        p {
+            margin-bottom: 30px;
+            color: #d1d1d1;
+        }
+
+        strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .highlight {
+            color: var(--text-highlight);
+        }
+
+        .accent {
+            color: var(--text-accent);
+            font-weight: bold;
+        }
+
+        /* LISTS (Unstyled to look like continuous chat text) */
+        ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 0;
+        }
+
+        /* ANIMATIONS (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* VIP BUTTON SECTION */
+        .vip-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .vip-btn {
+            display: inline-block;
+            background-color: var(--button-color);
+            color: #000;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 24px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+            animation: pulse 2s infinite;
+            transition: transform 0.2s;
+        }
+
+        .vip-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 230, 118, 0); transform: scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); transform: scale(1); }
+        }
+
+        /* RESPONSIVE TWEAKS */
+        @media (max-width: 600px) {
+            body {
+                font-size: 20px; /* Slightly smaller for very small screens, but still big */
+            }
+            .container {
+                padding: 20px 15px 80px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Header / Logo -->
+        <div class="header-logo reveal">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo">
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-flow">
+            
+            <p class="reveal">Welcome to this lecture! 👋 Right now, we shall look into a very important medical topic: <span class="accent">Infertility</span>. We are going to break this down step-by-step so you can understand exactly how it works, why it happens, and what doctors do about it.</p>
+
+            <p class="reveal">So, let's dive into the definition first. What exactly do we mean when we say "Infertility"? 🤔</p>
+
+            <p class="reveal">Simply put, infertility is the <span class="highlight">failure to conceive</span> (get pregnant) after at least one year of regular, unprotected sexual intercourse. That means a couple has been trying naturally without using any contraception.</p>
+
+            <p class="reveal">However, there is a small rule about age here! ⏳ If the woman is <strong>under 35 years old</strong>, we wait for 12 months of trying before calling it infertility. But, if the woman is <strong>35 years or older</strong>, we diagnose it after just 6 months of trying. This is because time becomes more precious as we age.</p>
+
+            <p class="reveal">Now, infertility usually falls into two categories:</p>
+
+            <p class="reveal">1️⃣ <strong>Primary Infertility:</strong> This refers to couples who have <em>never</em> achieved a pregnancy before. Not even once.</p>
+
+            <p class="reveal">2️⃣ <strong>Secondary Infertility:</strong> This implies that the couple has had at least one previous conception in the past, but are now struggling to conceive again.</p>
+
+            <p class="reveal">Okay, let’s now move on to how common this actually is. 📊</p>
+
+            <p class="reveal">About <strong>10–15%</strong> of married couples of reproductive age are infertile. Interestingly, while the percentage of people with this issue has stayed the same, the number of visits to doctors for it has <em>tripled</em> over the last 20 years!</p>
+
+            <p class="reveal">Why the sudden increase in hospital visits? Well, we call this the <span class="highlight">"infertility epidemic."</span> It is largely attributed to two things: people are choosing to wait longer (postponing childbearing) and insurance companies are covering fertility therapy more often, so people seek help more readily.</p>
+
+            <p class="reveal">Now that we understand the basics, let’s talk about the <strong>Causes of Infertility</strong>. We can split these into Female causes and Male causes. 👫</p>
+
+            <p class="reveal">Let's look at the <span class="accent">Female Causes</span> first, which account for about 50% of cases.</p>
+
+            <p class="reveal">The first major issue for women is <strong>Ovarian Factors</strong> (20%). This basically means issues with the eggs or ovulation. 🥚</p>
+
+            <p class="reveal">This could be caused by:</p>
+            <ul>
+                <li class="reveal">🔸 <strong>Ovulatory dysfunction:</strong> The ovaries aren't releasing eggs properly.</li>
+                <li class="reveal">🔸 <strong>Polycystic Ovarian Syndrome (PCOS):</strong> A condition causing chronic anovulation (not ovulating regularly).</li>
+                <li class="reveal">🔸 <strong>Premature Ovarian Insufficiency:</strong> The ovaries stop working earlier than normal.</li>
+                <li class="reveal">🔸 <strong>Hypothalamic Amenorrhoea:</strong> Where the brain doesn't send the right signals to the ovaries.</li>
+            </ul>
+
+            <p class="reveal">How do doctors spot this? They look at the <strong>History</strong>. The patient might have secondary amenorrhea (period stopped) or irregular menses.</p>
+
+            <p class="reveal">During a <strong>Physical Examination</strong>, the doctor might see obesity, hirsutism (excess hair growth like a beard), galactorrhea (breast milk production when not pregnant), or a very lean body habitus (which relates to hypothalamic issues).</p>
+
+            <p class="reveal">To be sure, we do <strong>Screening Tests</strong>. 🧪 We confirm ovulation by checking if periods are predictable (every 21–35 days). We can use urinary kits to detect the LH surge (a hormone spike that happens right before an egg is released), record daily basal body temperature, or check progesterone levels in the blood.</p>
+
+            <p class="reveal">We also assess the <span class="highlight">"Ovarian Reserve"</span> (how many eggs are left) using day 3 FSH, estradiol, antimüllerian hormone (AMH), or a clomiphene challenge test.</p>
+
+            <p class="reveal"><strong>Treatment?</strong> Usually, we use "Ovulation Induction"—giving medicine to kickstart the ovaries.</p>
+
+            <p class="reveal">Next, we’ll look at <strong>Tubal and Peritoneal Factors</strong> (20%). 🛣️ Think of the fallopian tubes as the highway for the egg. If the road is blocked, the egg can't meet the sperm.</p>
+
+            <p class="reveal">This could be caused by:</p>
+            <ul>
+                <li class="reveal">🔸 Pelvic adhesions (scar tissue sticking things together).</li>
+                <li class="reveal">🔸 Endometriosis (tissue growing outside the uterus).</li>
+                <li class="reveal">🔸 Prior ruptured ectopic pregnancy.</li>
+                <li class="reveal">🔸 Prior tubal or pelvic surgery.</li>
+            </ul>
+
+            <p class="reveal"><strong>Note:</strong> Tubal obstruction can be seen using a dye test called HSG or during a surgery called laparoscopy.</p>
+
+            <p class="reveal">In the <strong>History</strong>, a prior pelvic infection or ectopic pregnancy suggests damage. If the patient has painful periods (secondary dysmenorrhea) or pelvic pain, we suspect endometriosis. However, surprisingly, more than 50% of patients have no identifiable risk factors!</p>
+
+            <p class="reveal">On <strong>Physical Exam</strong>, a retroverted fixed uterus (tilted back and stuck) or nodularity (bumps) in the pelvis are signs of endometriosis.</p>
+
+            <p class="reveal">What <strong>Screening Tests</strong> do we use? 🕵️‍♀️</p>
+            
+            <p class="reveal">1. <strong>Hysterosalpingogram (HSG):</strong> Doctors inject a radio-opaque dye through the cervix into the uterus. We watch to see if it spills out into the tummy (peritoneal cavity). This checks if the tubes are open (patency) and looks for defects inside the uterus like polyps or fibroids.</p>
+            
+            <p class="reveal">2. <strong>Saline Sonohysterogram:</strong> A newer method using fluid and ultrasound (e.g., FemVue).</p>
+            
+            <p class="reveal">3. <strong>Laparoscopy:</strong> This is the <span class="highlight">"Gold Standard"</span> diagnostic test! It involves a small camera surgery to look directly inside. It’s the best way to see adhesions or endometriosis.</p>
+
+            <p class="reveal"><strong>Treatment:</strong> Doctors might do tubal surgery (tuboplasty) to fix the tubes, or go straight to IVF (In Vitro Fertilization).</p>
+
+            <p class="reveal">Let’s now dive into <strong>Cervical Factors</strong> (10%). The cervix is the doorway to the uterus. 🚪</p>
+
+            <p class="reveal">This could be caused by cervical stenosis (narrowing) or cervicitis (infection). In the history, we look for prior surgery on the cervix or exposure to a drug called DES while in the womb.</p>
+
+            <p class="reveal"><strong>Screening Tests?</strong> None are very reliable. There used to be a "postcoital test" to check how sperm swims in the mucus, but it's no longer standard care because it’s not very accurate.</p>
+
+            <p class="reveal"><strong>Treatment:</strong> Usually IUI (Intrauterine Insemination)—placing sperm directly inside the uterus, bypassing the cervix.</p>
+
+            <p class="reveal">At this point, it’s important to consider the <span class="accent">Male Causes</span> (35%). 👨 It's not just about the women!</p>
+
+            <p class="reveal">The most common cause is <strong>Idiopathic Oligospermia</strong>. "Idiopathic" means we don't know why, and "Oligospermia" means low sperm count.</p>
+
+            <p class="reveal">Other causes include:</p>
+            <ul>
+                <li class="reveal">🔹 <strong>Varicocele:</strong> Swollen veins in the scrotum (like varicose veins in the legs).</li>
+                <li class="reveal">🔹 <strong>Ductal Obstruction:</strong> Blockage after an infection or vasectomy.</li>
+                <li class="reveal">🔹 <strong>Delivery failure:</strong> Hypospadias (anatomy issue) or impotence.</li>
+            </ul>
+
+            <p class="reveal"><strong>History check:</strong> We ask about testicular injury, infections, chemotherapy, surgery, or lifestyle habits like tobacco or recreational drug use.</p>
+
+            <p class="reveal"><strong>Physical Exam:</strong> Doctors check for varicocele, undescended testes (cryptorchidism), or shrunken (atrophic) testicles.</p>
+
+            <p class="reveal"><strong>Screening Test:</strong> The primary test is <span class="highlight">Semen Analysis</span>. The man must abstain from ejaculation for 2–3 days before providing a sample. If the sample looks abnormal (low count, poor movement/motility, or weird shapes/morphology), we repeat the test 4 weeks later.</p>
+
+            <p class="reveal"><strong>Treatment:</strong> Surgery for varicocele, IUI, or IVF. Sometimes we use ICSI (injecting a single sperm directly into an egg).</p>
+
+            <p class="reveal">Finally, let’s talk about <strong>Unexplained (Idiopathic) Infertility</strong> (10–15%). 🤷‍♂️</p>
+
+            <p class="reveal">This happens when the female patient is ovulating normally, her ovarian reserve is good, the tubes are open (normal HSG), and the male's semen analysis is normal. The physical exam is also normal. Basically, everything looks perfect, but pregnancy isn't happening.</p>
+
+            <p class="reveal"><strong>Treatment:</strong> We try ovulation induction (superovulation) combined with IUI or IVF.</p>
+
+            <p class="reveal"><strong>Prognosis (The Outlook):</strong> There is good news! About <strong>60%</strong> of couples with unexplained infertility who receive <em>no treatment at all</em> will actually conceive naturally within 3–5 years.</p>
+
+            <p class="reveal">Before we wrap up, just a quick note on <span class="accent">Risk Factors</span>. ⚠️</p>
+
+            <p class="reveal">Fecundability (the ability to get pregnant) begins to slowly decline after age <strong>28</strong>. However, it declines at a much more rapid rate after age <strong>35</strong>. Also, cigarette smoking, recreational drugs, and certain environmental exposures decrease fertility rates significantly.</p>
+
+            <p class="reveal">That brings us to the end of this lecture on Infertility! I hope this broke it down clearly for you.</p>
+
+            <!-- VIP Section (Continuous Flow) -->
+            <div class="vip-section reveal">
+                <p>Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+                <p>For more details click below 👇</p>
+                
+                <a href="https://tinyurl.com/2dbtvx2b" class="vip-btn">Click Here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {myFunction()};
+
+        function myFunction() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+
+        // Scroll Animation Logic (Intersection Observer)
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once revealed
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+  </html>
